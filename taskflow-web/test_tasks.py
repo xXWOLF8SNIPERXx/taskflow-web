@@ -1,6 +1,5 @@
 import pytest
-from task_service import add_task, count_tasks, remove_task, clear_tasks
-
+from task_service import add_task, count_tasks, remove_task, clear_tasks, search_tasks
 @pytest.fixture
 def sample_tasks():
     return ["Read chapter 1", "Solve lab", "Push to GitHub"]
@@ -49,3 +48,9 @@ def test_remove_missing_task_returns_false(sample_tasks):
     result = remove_task(sample_tasks, "NonExistentTask")
     assert result is False
     assert len(sample_tasks) == 3
+
+def test_search_tasks_case_insensitive(sample_tasks):
+    assert search_tasks(sample_tasks, "lab") == ["Solve lab"]
+
+def test_search_tasks_empty_keyword_returns_all(sample_tasks):
+    assert search_tasks(sample_tasks, "   ") == sample_tasks    

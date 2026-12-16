@@ -16,3 +16,9 @@ def remove_task(tasks, title):
 def clear_tasks(tasks):
     tasks.clear()
     return tasks
+
+def search_tasks(tasks, keyword):
+    clean_keyword = keyword.strip().lower()
+    if not clean_keyword:
+        return list(tasks)
+    return [t for t in tasks if clean_keyword in t.lower()]
