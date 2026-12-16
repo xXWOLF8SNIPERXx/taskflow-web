@@ -12,3 +12,7 @@ def remove_task(tasks, title):
         return False
     tasks.remove(title)
     return True
+
+def clear_tasks(tasks):
+    tasks.clear()
+    return tasks
