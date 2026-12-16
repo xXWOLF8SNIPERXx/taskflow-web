@@ -21,7 +21,12 @@
 
         <ul>
             {% for task in tasks %}
-                <li>{{ task }}</li>
+                <li>
+                    <span>{{ task }}</span>
+                    <form method="POST" action="/delete/{{ task }}" style="margin:0;">
+                        <button type="submit" style="background:#dc2626; padding:4px 8px;">Delete</button>
+                    </form>
+                </li>
             {% endfor %}
         </ul>
     </div>
