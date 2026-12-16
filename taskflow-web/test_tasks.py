@@ -44,3 +44,8 @@ def test_remove_from_empty_list():
 
 def test_clear_tasks(sample_tasks):
     assert clear_tasks(sample_tasks) == []
+
+def test_remove_missing_task_returns_false(sample_tasks):
+    result = remove_task(sample_tasks, "NonExistentTask")
+    assert result is False
+    assert len(sample_tasks) == 3
